@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Riddhesh Portfolio — Custom Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #1e293b;
+      padding: 28px;
+      border-radius: 10px;
+      width: 340px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    h2 { margin-top: 0; color: #f472b6; }
+    label { display: block; margin-top: 12px; font-size: 14px; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #475569;
+      box-sizing: border-box;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #db2777;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #status { margin-top: 12px; font-size: 13px; min-height: 18px; }
+    #portalLink {
+      display: none;
+      margin-top: 10px;
+      color: #f472b6;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Riddhesh Portfolio Login</h2>
+    <form id="loginForm" onsubmit="return handleLogin(event)">
+      <label for="username">Email / Username</label>
+      <input type="text" id="username" name="username" placeholder="Enter email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter password">
+
+      <div class="check-row">
+        <input type="checkbox" id="rememberMe" name="rememberMe">
+        <label for="rememberMe" style="margin:0;">Remember me &amp; accept terms</label>
+      </div>
+
+      <button type="submit" id="loginBtn">Login to Portfolio</button>
+    </form>
+    <p id="status"></p>
+    <a id="portalLink" href="https://riddheshkeniportfolio.netlify.app/" target="_blank">Open Riddhesh Portfolio</a>
+  </div>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      var user = document.getElementById("username").value.trim();
+      var pass = document.getElementById("password").value;
+      var checked = document.getElementById("rememberMe").checked;
+      var status = document.getElementById("status");
+      var link = document.getElementById("portalLink");
+
+      if (user === "riddhesh@riddheshkeni.in" && pass === "Riddhesh@123" && checked) {
+        status.style.color = "#4ade80";
+        status.textContent = "Login successful! Welcome " + user;
+        link.style.display = "inline-block";
+      } else {
+        status.style.color = "#f87171";
+        status.textContent = "Invalid credentials or checkbox not selected";
+        link.style.display = "none";
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>
