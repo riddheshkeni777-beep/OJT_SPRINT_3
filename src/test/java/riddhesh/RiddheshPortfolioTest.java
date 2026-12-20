@@ -24,6 +24,7 @@ public class RiddheshPortfolioTest {
     private WebDriver driver;
     private WebDriverWait wait;
     private String loginUrl;
+    private long slowMs;
 
     @BeforeClass
     public void setUp() {
@@ -41,23 +42,39 @@ public class RiddheshPortfolioTest {
 
         wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         loginUrl = Paths.get("src/main/resources/custom-login.html").toAbsolutePath().toUri().toString();
+        slowMs = Long.parseLong(System.getProperty("slowMs", "1200"));
+    }
+
+    private void pause() {
+        if (slowMs <= 0) {
+            return;
+        }
+        try {
+            Thread.sleep(slowMs);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     @Test(priority = 1)
     public void testCustomLoginTextCheckboxKeysAndButton() {
         driver.get(loginUrl);
         Assert.assertEquals(driver.getTitle(), "Riddhesh Portfolio — Custom Login");
+        pause();
 
         // text + keys (type wrong text, select all with COMMAND/CTRL, overwrite, TAB to password)
         WebElement userInput = driver.findElement(By.id("username"));
         userInput.sendKeys("wrong");
+        pause();
         Keys modKey = System.getProperty("os.name").toLowerCase().contains("mac") ? Keys.COMMAND : Keys.CONTROL;
         userInput.sendKeys(modKey, "a");
         userInput.sendKeys("riddhesh@riddheshkeni.in");
         userInput.sendKeys(Keys.TAB);
+        pause();
 
         WebElement passInput = driver.findElement(By.id("password"));
         passInput.sendKeys("Riddhesh@123");
+        pause();
 
         // checkbox + click
         WebElement rememberCheckbox = driver.findElement(By.id("rememberMe"));
@@ -65,6 +82,7 @@ public class RiddheshPortfolioTest {
             rememberCheckbox.click();
         }
         Assert.assertTrue(rememberCheckbox.isSelected(), "Checkbox should be selected");
+        pause();
 
         // button + click
         WebElement loginButton = driver.findElement(By.id("loginBtn"));
@@ -73,6 +91,7 @@ public class RiddheshPortfolioTest {
         // verify text
         WebElement status = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("status")));
         Assert.assertTrue(status.getText().contains("Login successful"), "Unexpected status: " + status.getText());
+        pause();
     }
 
     @Test(priority = 2)
@@ -98,12 +117,14 @@ public class RiddheshPortfolioTest {
         Assert.assertNotNull(portfolioWindow, "Child window for Riddhesh portfolio should open");
         wait.until(ExpectedConditions.urlContains("riddheshkeniportfolio.netlify.app"));
         Assert.assertTrue(driver.getTitle().contains("Riddhesh Keni"), "Title mismatch: " + driver.getTitle());
+        pause();
 
         // close custom login window and keep portfolio window active
         driver.switchTo().window(loginWindow);
         driver.close();
         driver.switchTo().window(portfolioWindow);
         Assert.assertEquals(driver.getWindowHandles().size(), 1);
+        pause();
     }
 
     @Test(priority = 3)
@@ -111,12 +132,17 @@ public class RiddheshPortfolioTest {
         // navigation(): to, back, forward, refresh
         driver.navigate().to("https://riddheshkeniportfolio.netlify.app/#contact");
         Assert.assertTrue(driver.getCurrentUrl().contains("riddheshkeniportfolio.netlify.app"));
+        pause();
 
         driver.navigate().back();
+        pause();
         driver.navigate().forward();
+        pause();
         driver.navigate().back();
+        pause();
         driver.navigate().refresh();
         wait.until(ExpectedConditions.urlContains("riddheshkeniportfolio.netlify.app"));
+        pause();
 
         // button + click + text: open "WANNA HIRE ME!!!?" modal, verify modal text, then close modal
         WebElement hireBtn = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("button.nav-cta")));
@@ -124,9 +150,11 @@ public class RiddheshPortfolioTest {
 
         WebElement modalContent = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("modalContent")));
         Assert.assertFalse(modalContent.getText().isEmpty(), "Modal content should appear");
+        pause();
 
         WebElement closeModalBtn = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("button.modal-close")));
         closeModalBtn.click();
+        pause();
     }
 
     @AfterClass

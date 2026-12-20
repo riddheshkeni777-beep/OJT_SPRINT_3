@@ -1,5 +1,5 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Riddhesh Portfolio Selenium TestNG Suite">
+<suite name="Riddhesh Portfolio Selenium TestNG Suite" verbose="2">
     <test name="Riddhesh Portfolio Custom Login and Navigation Tests">
         <classes>
             <class name="riddhesh.RiddheshPortfolioTest"/>
