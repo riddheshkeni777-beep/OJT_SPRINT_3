@@ -42,7 +42,7 @@ public class RiddheshPortfolioTest {
 
         wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         loginUrl = Paths.get("src/main/resources/custom-login.html").toAbsolutePath().toUri().toString();
-        slowMs = Long.parseLong(System.getProperty("slowMs", "1200"));
+        slowMs = Long.parseLong(System.getProperty("slowMs", "2000"));
     }
 
     private void pause() {

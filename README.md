@@ -52,7 +52,7 @@ mvn test
 
 ### Optional Flags
 
-- **Adjust step delay** (default is `1200` ms so actions are easy to watch in Chrome):
+- **Adjust step delay** (default is `2000` ms so actions are easy to watch and explain in Chrome):
   ```bash
   mvn test -DslowMs=0      # Run at full speed
   mvn test -DslowMs=2000   # Run slower (2s pause between actions)
